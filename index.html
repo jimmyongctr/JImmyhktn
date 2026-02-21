@@ -1,241 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Strawpoll - Easy</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    body { font-family: system-ui, sans-serif; }
-  </style>
-</head>
-<body class="bg-zinc-950 text-white min-h-screen">
-  <div class="max-w-md mx-auto p-6">
-
-    <!-- CREATE SCREEN -->
-    <div id="createScreen">
-      <h1 class="text-5xl font-bold text-center mb-10">Create Poll</h1>
-      <input id="title" placeholder="What is your question?" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-6 py-5 text-xl focus:outline-none focus:border-green-500 mb-6">
-      
-      <div class="mb-6">
-        <p class="text-zinc-400 mb-3">Options</p>
-        <div id="optionsList"></div>
-        <button onclick="addOption()" class="flex items-center gap-2 text-green-500 mt-3">
-          <span class="text-3xl">+</span> Add option
-        </button>
-      </div>
-
-      <button onclick="createPoll()" class="w-full bg-green-500 hover:bg-green-600 py-6 rounded-3xl text-2xl font-semibold">
-        Create Poll →
-      </button>
-    </div>
-
-    <!-- HOST SCREEN (with clear mobile instructions) -->
-    <div id="hostScreen" class="hidden">
-      <h1 id="hostTitle" class="text-4xl font-bold text-center mb-8"></h1>
-      
-      <div class="bg-zinc-900 rounded-3xl p-8 text-center">
-        <p class="text-2xl font-semibold mb-8">How to vote on phone:</p>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jimmy Hackathon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap');
         
-        <div class="space-y-6 text-left">
-          <div class="flex gap-4">
-            <div class="bg-green-500 text-black w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-            <div>
-              <p class="font-semibold">On your phone, open strawpoll.html</p>
-              <p class="text-sm text-zinc-400">Send the file to yourself via WhatsApp, Gmail, or Bluetooth</p>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .hero-bg {
+            background-color: #67E8F9;          /* Bright cyan/teal to match your new logo */
+        }
+        
+        .nav-link {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: #0E7490;
+        }
+        
+        .lightbulb {
+            filter: drop-shadow(0 35px 35px rgb(14 116 144 / 0.25));
+        }
+    </style>
+</head>
+<body class="hero-bg min-h-screen text-black overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="border-b border-black/10 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-8 py-6 flex items-center justify-between">
+            <!-- Logo (unchanged image) + Updated Text -->
+            <div class="flex items-center gap-4">
+                <img src="https://filedn.com/lXdPRR7Cm4sS1CrBdrFaEkX/Asset%201%20-%20Copy%20-%20Copy.png" 
+                     alt="Jimmy Hackathon" 
+                     class="h-14 w-auto drop-shadow-sm">
+                
+                <div class="leading-none">
+                    <span class="text-2xl font-black tracking-[-1px] title-font text-[#0E7490]">JIMMY</span>
+                    <span class="text-2xl font-black tracking-[-1px] title-font block -mt-1 text-[#0E7490]">HACKATHON</span>
+                </div>
             </div>
-          </div>
-          
-          <div class="flex gap-4">
-            <div class="bg-green-500 text-black w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-            <div>
-              <p class="font-semibold">Tap "Join Poll" at the bottom</p>
+
+            <!-- Navigation -->
+            <div class="hidden lg:flex items-center gap-9 text-[17px] font-medium">
+                <a href="https://filedn.com/lXdPRR7Cm4sS1CrBdrFaEkX/Chij%20st%20thersa/ppt/03.%20External%20Input%20%26%20Output%20Devices%20-%202025%20St%20Theresa.pdf" class="nav-link">Overview</a>
+                <a href="#" class="nav-link">Timeline</a>
+                <a href="#" class="nav-link">Training</a>
+                <a href="https://codepen.io/Ong-Ahhuat/full/bNeXvqM" class="nav-link">Prototyping Sessions</a>
+                <a href="#" class="nav-link">Carnival &amp; Showcase</a>
+                <a href="#" class="nav-link">FAQ</a>
             </div>
-          </div>
-          
-          <div class="flex gap-4">
-            <div class="bg-green-500 text-black w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-            <div>
-              <p class="font-semibold">Scan this QR code</p>
-            </div>
-          </div>
+
+            <!-- Mobile menu button -->
+            <button class="lg:hidden text-3xl">☰</button>
         </div>
+    </nav>
 
-        <div id="qrcode" class="mx-auto bg-white p-6 rounded-3xl my-8 inline-block"></div>
+    <!-- Hero Section -->
+    <div class="hero-bg pt-12 pb-20">
+        <div class="max-w-screen-2xl mx-auto px-8 grid lg:grid-cols-2 gap-16 items-center min-h-[85vh]">
+            
+            <!-- Left: Headline + REAL Learn More Button -->
+            <div class="space-y-10 lg:pr-12">
+                <h1 class="title-font text-[68px] lg:text-[82px] leading-[1.05] font-black tracking-[-3.5px] text-balance text-[#0E7490]">
+                  Dream It, Design It<br> & Do It <br><h1>Innovating Our Way to a Better Tomorrow!
+                </h1>
+                
+                <!-- REAL HYPERLINKED LEARN MORE BUTTON (teal to match logo) -->
+                <a href="https://filedn.com/lXdPRR7Cm4sS1CrBdrFaEkX/Chij%20st%20thersa/ppt/01.%20Computational%20Thinking%20-%202025%20St%20Theresa.pdf" 
+                   target="_blank"
+                   class="group inline-flex items-center gap-4 bg-[#0E7490] hover:bg-[#155E75] text-white px-11 py-7 rounded-3xl text-2xl font-semibold shadow-xl transition-all active:scale-95">
+                    Learn More 
+                    <span class="text-4xl transition-transform group-hover:translate-x-2">→</span>
+                </a>
+            </div>
 
-        <p class="text-zinc-400 mb-2">Or type this code</p>
-        <div class="flex items-center justify-center gap-3">
-          <div id="pollCode" class="text-5xl font-mono bg-zinc-800 px-8 py-4 rounded-2xl tracking-widest"></div>
-          <button onclick="copyCode()" class="bg-zinc-700 hover:bg-zinc-600 px-6 py-4 rounded-2xl text-sm font-medium">Copy</button>
+            <!-- Right: Illustration (curved text already removed) -->
+            <div class="relative flex justify-center lg:justify-end pt-10 lg:pt-0">
+                <svg width="460" height="560" viewBox="0 0 460 560" fill="none" xmlns="http://www.w3.org/2000/svg" class="lightbulb max-w-[460px]">
+                    <!-- Lightbulb body (updated fill to match new clean theme) -->
+                    <path id="bulb" 
+                          d="M230 105 Q135 115 115 210 Q115 300 155 390 Q185 455 230 475 Q275 455 305 390 Q345 300 345 210 Q325 115 230 105Z" 
+                          fill="#F0F9FF" 
+                          stroke="#0E7490" 
+                          stroke-width="28" 
+                          stroke-linejoin="round"/>
+                    
+                    <!-- Geometric network inside bulb -->
+                    <line x1="165" y1="185" x2="295" y2="185" stroke="#0E7490" stroke-width="7" stroke-linecap="round"/>
+                    <line x1="155" y1="235" x2="305" y2="235" stroke="#0E7490" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="170" y1="285" x2="290" y2="285" stroke="#0E7490" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="175" y1="165" x2="285" y2="305" stroke="#0E7490" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="285" y1="165" x2="175" y2="305" stroke="#0E7490" stroke-width="5" stroke-linecap="round"/>
+                    
+                    <!-- Nodes -->
+                    <circle cx="175" cy="185" r="11" fill="#0E7490"/>
+                    <circle cx="285" cy="185" r="11" fill="#0E7490"/>
+                    <circle cx="155" cy="235" r="10" fill="#0E7490"/>
+                    <circle cx="305" cy="235" r="10" fill="#0E7490"/>
+                    <circle cx="170" cy="285" r="10" fill="#0E7490"/>
+                    <circle cx="290" cy="285" r="10" fill="#0E7490"/>
+                    <circle cx="230" cy="215" r="13" fill="#0E7490"/>
+                    
+                    <!-- Bulb base -->
+                    <rect x="190" y="470" width="70" height="42" rx="10" fill="#0E7490"/>
+                    <rect x="198" y="482" width="54" height="7" fill="#F0F9FF" rx="2"/>
+                    <rect x="198" y="492" width="54" height="7" fill="#F0F9FF" rx="2"/>
+                    
+                    <!-- Hand -->
+                    <g>
+                        <path d="M190 495 Q135 530 125 545 Q140 560 195 555" fill="#0E7490"/>
+                        <path d="M195 500 Q165 480 155 510" fill="none" stroke="#0E7490" stroke-width="32" stroke-linecap="round"/>
+                        <path d="M205 495 Q195 460 215 455" fill="none" stroke="#0E7490" stroke-width="26" stroke-linecap="round"/>
+                        <path d="M235 495 Q225 460 245 460" fill="none" stroke="#0E7490" stroke-width="24" stroke-linecap="round"/>
+                        <path d="M265 495 Q260 470 275 465" fill="none" stroke="#0E7490" stroke-width="22" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
         </div>
-      </div>
-
-      <button onclick="backToHome()" class="w-full mt-8 text-zinc-400">← Create New Poll</button>
     </div>
 
-    <!-- VOTE SCREEN -->
-    <div id="voteScreen" class="hidden">
-      <div class="flex justify-between items-center mb-8">
-        <button onclick="backToHome()" class="text-green-500">← Back</button>
-        <h1 class="text-3xl font-bold text-center flex-1" id="voteTitle"></h1>
-      </div>
-      
-      <div id="voteOptions" class="space-y-4"></div>
-      <div id="resultsArea" class="hidden">
-        <p class="text-green-400 text-center text-xl mb-6">✅ Thank you for voting!</p>
-        <div id="resultsBars"></div>
-      </div>
-    </div>
+    <!-- Footer note -->
+    <footer class="text-center py-8 text-black/60 text-sm">
+        Jimmy Hackathon developed by Jimmy Ong Copyright February 2026
+    </footer>
 
-    <!-- JOIN SCREEN -->
-    <div id="joinScreen" class="hidden">
-      <h1 class="text-4xl font-bold text-center mb-10">Join a Poll</h1>
-      <input id="joinCode" placeholder="Type the 6 letters from QR" maxlength="6" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-6 py-5 text-3xl text-center focus:outline-none focus:border-green-500">
-      <button onclick="joinPoll()" class="mt-8 w-full bg-green-500 hover:bg-green-600 py-6 rounded-3xl text-2xl font-semibold">Join & Vote</button>
-      <button onclick="backToHome()" class="mt-4 w-full text-zinc-400">Back to Home</button>
-    </div>
-
-    <!-- Bottom nav -->
-    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 flex gap-4">
-      <button onclick="showCreate()" class="bg-zinc-800 hover:bg-zinc-700 px-6 py-3 rounded-2xl">Create</button>
-      <button onclick="showJoin()" class="bg-zinc-800 hover:bg-zinc-700 px-6 py-3 rounded-2xl">Join Poll</button>
-    </div>
-  </div>
-
-  <script>
-    let currentPollId = null;
-    let polls = JSON.parse(localStorage.getItem('polls')) || {};
-
-    function addOption() {
-      const list = document.getElementById('optionsList');
-      const div = document.createElement('div');
-      div.className = 'flex gap-3 mb-3';
-      div.innerHTML = `
-        <input type="text" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-2xl px-6 py-5 focus:outline-none focus:border-green-500" placeholder="Option">
-        <button onclick="this.parentElement.remove()" class="text-red-500">✕</button>
-      `;
-      list.appendChild(div);
-    }
-
-    function createPoll() {
-      const title = document.getElementById('title').value.trim();
-      const options = Array.from(document.querySelectorAll('#optionsList input')).map(i => i.value.trim()).filter(o => o);
-      if (!title || options.length < 2) return alert("Need a question and at least 2 options");
-
-      const id = Math.random().toString(36).substring(2, 8).toUpperCase();
-      polls[id] = { id, title, options: options.map(text => ({text, votes: 0})), votes: {} };
-      localStorage.setItem('polls', JSON.stringify(polls));
-      showHost(id);
-    }
-
-    function showHost(id) {
-      currentPollId = id;
-      const poll = polls[id];
-      document.getElementById('createScreen').classList.add('hidden');
-      document.getElementById('voteScreen').classList.add('hidden');
-      document.getElementById('joinScreen').classList.add('hidden');
-      document.getElementById('hostScreen').classList.remove('hidden');
-
-      document.getElementById('hostTitle').textContent = poll.title;
-      document.getElementById('pollCode').textContent = id;
-
-      document.getElementById('qrcode').innerHTML = '';
-      new QRCode(document.getElementById('qrcode'), {
-        text: id,
-        width: 300,
-        height: 300
-      });
-    }
-
-    function copyCode() {
-      navigator.clipboard.writeText(document.getElementById('pollCode').textContent);
-      alert("✅ Code copied! Paste it on your phone");
-    }
-
-    function showJoin() {
-      document.getElementById('createScreen').classList.add('hidden');
-      document.getElementById('hostScreen').classList.add('hidden');
-      document.getElementById('voteScreen').classList.add('hidden');
-      document.getElementById('joinScreen').classList.remove('hidden');
-      document.getElementById('joinCode').focus();
-    }
-
-    function joinPoll() {
-      const code = document.getElementById('joinCode').value.trim().toUpperCase();
-      if (polls[code]) {
-        showVote(code);
-      } else {
-        alert("Poll not found. Check the 6 letters again.");
-      }
-    }
-
-    function showVote(id) {
-      currentPollId = id;
-      const poll = polls[id];
-      document.getElementById('createScreen').classList.add('hidden');
-      document.getElementById('hostScreen').classList.add('hidden');
-      document.getElementById('joinScreen').classList.add('hidden');
-      document.getElementById('voteScreen').classList.remove('hidden');
-
-      document.getElementById('voteTitle').textContent = poll.title;
-      const container = document.getElementById('voteOptions');
-      container.innerHTML = '';
-
-      poll.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = "w-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-green-500 py-8 px-8 rounded-3xl text-left text-2xl transition";
-        btn.textContent = opt.text;
-        btn.onclick = () => castVote(i);
-        container.appendChild(btn);
-      });
-    }
-
-    function castVote(optionIndex) {
-      const poll = polls[currentPollId];
-      if (poll.votes[navigator.userAgent]) return alert("You already voted!");
-      
-      poll.votes[navigator.userAgent] = optionIndex;
-      poll.options[optionIndex].votes++;
-      localStorage.setItem('polls', JSON.stringify(polls));
-
-      document.getElementById('voteOptions').classList.add('hidden');
-      document.getElementById('resultsArea').classList.remove('hidden');
-
-      const bars = document.getElementById('resultsBars');
-      bars.innerHTML = '';
-      const total = poll.options.reduce((a, b) => a + b.votes, 0);
-      poll.options.forEach(opt => {
-        const percent = total ? Math.round(opt.votes / total * 100) : 0;
-        const div = document.createElement('div');
-        div.className = "mb-6";
-        div.innerHTML = `
-          <div class="flex justify-between mb-1 text-lg">
-            <span>${opt.text}</span>
-            <span class="font-bold">${opt.votes} votes (${percent}%)</span>
-          </div>
-          <div class="bg-zinc-800 h-8 rounded-full overflow-hidden">
-            <div class="bg-green-500 h-8 rounded-r-full" style="width:${percent}%"></div>
-          </div>
-        `;
-        bars.appendChild(div);
-      });
-    }
-
-    function backToHome() {
-      document.getElementById('hostScreen').classList.add('hidden');
-      document.getElementById('voteScreen').classList.add('hidden');
-      document.getElementById('joinScreen').classList.add('hidden');
-      document.getElementById('createScreen').classList.remove('hidden');
-      document.getElementById('optionsList').innerHTML = '';
-      addOption(); addOption();
-    }
-
-    function showCreate() { backToHome(); }
-
-    window.onload = () => {
-      addOption(); addOption();
-    };
-  </script>
+    <script>
+        console.log('%c✅ Jimmy Hackathon page updated with logo-matching teal/cyan theme!', 'color:#0E7490; font-size:15px; font-weight:700');
+        
+        // Mobile menu demo
+        document.querySelector('button').addEventListener('click', () => {
+            alert('Mobile menu would appear here :)');
+        });
+    </script>
 </body>
 </html>
